@@ -1,0 +1,14 @@
+Merged upstream as https://github.com/TedDriggs/darling/pull/284.
+
+diff --git a/tests/flatten.rs b/tests/flatten.rs
+index d49373a..b838430 100644
+--- a/tests/flatten.rs
++++ b/tests/flatten.rs
+@@ -165,6 +165,7 @@ fn do_not_suggest_invalid_alts() {
+ }
+ 
+ #[test]
++#[cfg(feature = "suggestions")]
+ fn suggest_valid_parent_alts() {
+     let errors = Outer::from_derive_input(&parse_quote! {
+         #[v(first = "Hello", bladt = false, last = "World", parent(first = "Hi", last = "Earth"))]
